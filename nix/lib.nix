@@ -115,6 +115,7 @@ let
               prefix="Recipient: age1tagpq1"
               # If the file specifies "Recipient: age1tagpq1<pubkey>", extract recipient
               mapfile -t pubkeys < <(grep 'Recipient: age1tagpq1' "$file" | grep -Eoh 'age1tagpq1[0-9a-z]+')
+            fi
           elif grep -q "^AGE-PLUGIN-FIDO2-HMAC-" "$file"; then
             age_plugin="age-plugin-fido2-hmac"
             prefix="public key: age1"
