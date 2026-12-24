@@ -105,10 +105,16 @@ let
         # but are ambiguous with respect to the pairings between identities and pubkeys.
         if [[ $(grep -c "^AGE-" "$file") == 1 ]]; then
           if grep -q "^AGE-PLUGIN-YUBIKEY-" "$file"; then
-            age_plugin="age-plugin-yubikey"
-            prefix="Recipient: age1yubikey1"
-            # If the file specifies "Recipient: age1yubikey1<pubkey>", extract recipient
-            mapfile -t pubkeys < <(grep 'Recipient: age1yubikey1' "$file" | grep -Eoh 'age1yubikey1[0-9a-z]+')
+            if grep -q 'Recipient: age1yubikey1' "$file"; then
+              age_plugin="age-plugin-yubikey"
+              prefix="Recipient: age1yubikey1"
+              # If the file specifies "Recipient: age1yubikey1<pubkey>", extract recipient
+              mapfile -t pubkeys < <(grep 'Recipient: age1yubikey1' "$file" | grep -Eoh 'age1yubikey1[0-9a-z]+')
+            elif grep -q 'Recipient: age1tagpq1' "$file"; then
+              age_plugin="age-plugin-yubikey"
+              prefix="Recipient: age1tagpq1"
+              # If the file specifies "Recipient: age1tagpq1<pubkey>", extract recipient
+              mapfile -t pubkeys < <(grep 'Recipient: age1tagpq1' "$file" | grep -Eoh 'age1tagpq1[0-9a-z]+')
           elif grep -q "^AGE-PLUGIN-FIDO2-HMAC-" "$file"; then
             age_plugin="age-plugin-fido2-hmac"
             prefix="public key: age1"
